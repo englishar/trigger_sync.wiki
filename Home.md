@@ -6,11 +6,11 @@
 TriggerSync is a C++ timing library synchronising the timestamps of multiple triggered sensors with respect to a common clock.
 
 # Authours
-*Andrew English ([email](a.english@qut.edu.au))
-*Patrick Ross
-*David Ball
-*Ben Upcroft
-*Peter Corke
+* Andrew English ([email](a.english@qut.edu.au))
+* Patrick Ross
+* David Ball
+* Ben Upcroft
+* Peter Corke
 
 # References
 
