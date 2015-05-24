@@ -6,14 +6,17 @@
 TriggerSync is a C++ timing library synchronising the timestamps of multiple triggered sensors with respect to a common clock.
 
 # Authours
-Andrew English ([email](a.english@qut.edu.au))
-
+*Andrew English ([email](a.english@qut.edu.au))
+*Patrick Ross
+*David Ball
+*Ben Upcroft
+*Peter Corke
 
 # References
 
 The time synchronisation approach used in TriggerSync is based on the following paper. Please cite this paper when using this toolbox or parts of it in an academic publication.
 
-Andrew English, Patrick Ross, David Ball, Ben Upcroft, Peter Corke (2015). TriggerSync: A Time Synchronisation Tool.  In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), Seattle, USA.
+* Andrew English, Patrick Ross, David Ball, Ben Upcroft, Peter Corke (2015). TriggerSync: A Time Synchronisation Tool.  In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), Seattle, USA.
 
 # Licence(BSD)
 Copyright (c) 2015, Andrew English, Queensland University of Technology, Brisbane, Australia
