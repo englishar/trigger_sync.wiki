@@ -19,9 +19,10 @@ For each node you wish to add:
 
 1. List TriggerSync as a dependency. Exit the find_package CMakeLists.txt in your package directory. For example this line might now read something like:
    ```cmake
-   find_package(catkin REQUIRED COMPONENTS package-names)
+   find_package(catkin REQUIRED COMPONENTS roscpp trigger_sync)
    ```
-
+   though you are likely to also have other dependencies.
+ 
 2. List the dependency in the package manifest (package.xml), using the build-depend and run-depend elements:
    ```xml
    <build_depend> roscpp trigger_sync </build_depend>
@@ -29,7 +30,38 @@ For each node you wish to add:
    ```
 
 
+In the source code for your triggered sensor, include the TriggerSync library:
+   ```c++
+   #include <trigger_sync/trigger_sync.h>
+   ```
 
+Create a a new TriggerSync object by calling the constructor. 
+
+If you have a reasonable simple system with only one trigger line and one local clock (usually the case) then you can simply call the constructor with a single argument - a string identifying the triggered sensor.
+
+   ```c++
+   TimeSync ts("my_sensor_name");
+   ```
+
+Other constructors exist that allow systems multiple trigger lines, and multiple local clocks. 
+
+Each time a new sensor measurement is received from your sensor, simply call the `update` method, passing in both the time the measurement was taken according the the sensors internal clock, as well as the time the message was received.
+
+   ```c++
+   
+   ts.update(device_time) 
+
+
+Calling the constructor will 
+Spin a new thread that will 
+listen for trigger events from other sensors on the '/event' ROS topic. 
+match incoming events with events added 
+ 
+
+This 
+this string needs to be unique (cannot be the same as other )
+
+For further information on how to use TriggerSync see the documentation included with the source code.
 
 ### TICSync
 TriggerSync requires the TICSync timing library from Oxford Mobile Robotics Group. You must have TICSync installed on your system and available on the system path to use TriggerSync.  
