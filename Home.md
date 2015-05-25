@@ -1,5 +1,5 @@
 
-[[/images/logoSmall.png]] 
+[[/images/logo.png]] 
 
 ***
 **NOTE: This wiki is still under construction**
