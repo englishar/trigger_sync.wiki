@@ -32,11 +32,12 @@ For each node you wish to add:
 
 
 ### TICSync
-The clock estimator in the TriggerSync library is is an efficient implementation of the one way estimator by Moon et al. 1999  from the TICSync timing library. The TICSync library was publicly released for academic use with some geographic restrictions. A download of TICSync can be requested from [http://mrg.robots.ox.ac.uk/ticsync/](http://mrg.robots.ox.ac.uk/ticsync/)
+TriggerSync requires the TICSync timing library from Oxford Mobile Robotics Group. You must have TICSync installed on your system and available on the system path to use TriggerSync.  
 
-Once TICSync is downloaded, follow the instructions to install TICSync on your system and add it to your path. 
+The TICSync library was publicly released for academic use with some geographic restrictions.  A download of TICSync can be requested from [http://mrg.robots.ox.ac.uk/ticsync/](http://mrg.robots.ox.ac.uk/ticsync/). Once TICSync is downloaded, follow the instructions to install TICSync on your system and add it to your path. 
 
-We are currently investigating the including our own implementation of of a clock estimator so that TICSync is no longer required. 
+This dependency exists because TriggerSync makes extensive use of TICSync's one-way clock estimator (an efficient implementation of the one way estimator by Moon et al. 1999) from the TICSync timing library. 
+We are currently investigating including our own implementation of a one-way clock estimator so that TICSync is no longer required. 
 
 # Authours
 * Andrew English ([email](a.english@qut.edu.au))
