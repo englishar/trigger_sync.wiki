@@ -49,8 +49,9 @@ Each time a new sensor measurement is received from your sensor, simply call the
 
    ```c++
    
-   ts.update(device_time) 
-
+   ts.update(device_trigger_time, local_recieve_time); 
+   ```
+   Both `device_time` and `local_time` are ros::Time 
 
 Calling the constructor will 
 Spin a new thread that will 
