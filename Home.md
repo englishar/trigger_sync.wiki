@@ -12,65 +12,35 @@ Providing sensor measurements with accurate and meaningful timestamps is importa
 ## Dependencies
 ### ROS 
 
-TriggerSync has been written as a ROS library. 
+TriggerSync has been written as a ROS library. Has been tested on ROS Hydro and Indego. Has been written as a library for ROS using catkin. 
+
 
 For each node you wish to add:
 
-...asdf
 1. List TriggerSync as a dependency. Exit the find_package CMakeLists.txt in your package directory. For example this line might now read something like:
+   ```cmake
+   find_package(catkin REQUIRED COMPONENTS package-names)
+   ```
 
-⋅⋅⋅find_package(catkin REQUIRED COMPONENTS package-names)
-
-Add TriggerSync as a dependency to your project's CMakeLists.txt file in your package directory. 
-find_package(catkin REQUIRED COMPONENTS roscpp)
-
-catkin:
-As is usual with using any ROS library in your , edit your CMakeLists.txt to include trigger_sync. For example your CMakeLists.txt file might look like this:
-
-
-
-file might look something like this:
-CATKIN_DEPENDS roscpp sensor_msgs geometry_msgs tf trigger_sync
+2. List the dependency in the package manifest (package.xml), using the build-depend and run-depend elements:
+   ```xml
+   <build_depend> roscpp trigger_sync </build_depend>
+   <run_depend>   roscpp trigger_sync </run_depend>`
+   ```
 
 
-Add as a build dependency for package.xml file:
-
-<build_depend>time_sync</build_depend>
-
-find_package(catkin REQUIRED time_sync )
-
-Add to the list of catkin required components 
-find_package(catkin REQUIRED COMPONENTS ${PTGREY_DEPS})
-
-
-find_package(catkin REQUIRED tf time_sync )
-
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES vectornav
-   CATKIN_DEPENDS roscpp sensor_msgs geometry_msgs tf time_sync
-#  DEPENDS system_lib
-)
-
-
-Has been written as a library for ROS using catkin. 
-
-Has been tested on ROS Hydro and Indego
 
 
 ### TICSync
 The clock estimator in the TriggerSync library is is an efficient implementation of the one way estimator by Moon et al. 1999  from the TICSync timing library. The TICSync library was publicly released for academic use with some geographic restrictions. A download of TICSync can be requested from [http://mrg.robots.ox.ac.uk/ticsync/](http://mrg.robots.ox.ac.uk/ticsync/)
 
+Once TICSync is downloaded, follow the instructions to install TICSync on your system and add it to your path. 
 
-TICSYNC is currently not included  can be downloaded from here.
-
-we are currently investigating the including our own implementation of of a clock estimator 
-
-Oxford's TICSYNC.  Not that this library is 
+We are currently investigating the including our own implementation of of a clock estimator so that TICSync is no longer required. 
 
 # Authours
 * Andrew English ([email](a.english@qut.edu.au))
-* Patrick Ross
+* Patrick Ross ([email](p6.ross@qut.edu.au))
 * David Ball
 * Ben Upcroft
 * Peter Corke
