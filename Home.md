@@ -11,6 +11,48 @@ Providing sensor measurements with accurate and meaningful timestamps is importa
 
 ## Dependencies
 ### ROS 
+
+TriggerSync has been written as a ROS library. 
+
+For each node you wish to add:
+
+...asdf
+1. List TriggerSync as a dependency. Exit the find_package CMakeLists.txt in your package directory. For example this line might now read something like:
+
+⋅⋅⋅find_package(catkin REQUIRED COMPONENTS package-names)
+
+Add TriggerSync as a dependency to your project's CMakeLists.txt file in your package directory. 
+find_package(catkin REQUIRED COMPONENTS roscpp)
+
+catkin:
+As is usual with using any ROS library in your , edit your CMakeLists.txt to include trigger_sync. For example your CMakeLists.txt file might look like this:
+
+
+
+file might look something like this:
+CATKIN_DEPENDS roscpp sensor_msgs geometry_msgs tf trigger_sync
+
+
+Add as a build dependency for package.xml file:
+
+<build_depend>time_sync</build_depend>
+
+find_package(catkin REQUIRED time_sync )
+
+Add to the list of catkin required components 
+find_package(catkin REQUIRED COMPONENTS ${PTGREY_DEPS})
+
+
+find_package(catkin REQUIRED tf time_sync )
+
+catkin_package(
+#  INCLUDE_DIRS include
+#  LIBRARIES vectornav
+   CATKIN_DEPENDS roscpp sensor_msgs geometry_msgs tf time_sync
+#  DEPENDS system_lib
+)
+
+
 Has been written as a library for ROS using catkin. 
 
 Has been tested on ROS Hydro and Indego
