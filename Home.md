@@ -1,10 +1,30 @@
 
 [[/images/logo.png]] 
+
+***
+**NOTE: This wiki is still under construction**
+***
 # Introduction
-TriggerSync is a C++ timing library synchronising the timestamps of multiple triggered sensors with respect to a common clock.
+TriggerSync is a C++ timing library for ROS that synchronises the the timestamps of multiple triggered sensors with respect to a common local clock. 
 
-**This page is under construction**
+Providing sensor measurements with accurate and meaningful timestamps is important for many sensor fusion, state estimation and control applications. Accurately synchronising sensor timestamps using standard computing hardware and non-real-time operating systems is difficult due to inaccurate and temperature sensitive clocks, variable communication delays and operating system scheduling delays. 
 
+## Dependencies
+### ROS 
+Has been written as a library for ROS using catkin. 
+
+Has been tested on ROS Hydro and Indego
+
+
+### TICSync
+The clock estimator in the TriggerSync library is is an efficient implementation of the one way estimator by Moon et al. 1999  from the TICSync timing library. The TICSync library was publicly released for academic use with some geographic restrictions. A download of TICSync can be requested from [http://mrg.robots.ox.ac.uk/ticsync/](http://mrg.robots.ox.ac.uk/ticsync/)
+
+
+TICSYNC is currently not included  can be downloaded from here.
+
+we are currently investigating the including our own implementation of of a clock estimator 
+
+Oxford's TICSYNC.  Not that this library is 
 
 # Authours
 * Andrew English ([email](a.english@qut.edu.au))
